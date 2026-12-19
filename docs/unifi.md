@@ -19,7 +19,7 @@ Syslog / Activity Logging → SIEM server, UDP):
 | Site | Gateway sends to | Path to Alloy |
 |---|---|---|
 | Lafayette (UCG-Fiber) | `<SIEM_SERVER_IP>:514` | direct, same LAN |
-| Sakamoto (UDM-SE) | `10.77.12.181:515` (sak2) | `syslog-relay` on sak2 → `100.80.24.51:515` over Tailscale |
+| Sakamoto (UDM-SE) | `10.77.12.181:515` (sak2) | `syslog-relay` on sak2 → `laf3.ts.hirata.dev:515` (laf3's Tailscale address) over Tailscale |
 
 ### Sakamoto relay (sak2)
 
@@ -46,7 +46,7 @@ CIDR). Packets from anywhere else are dropped silently, not logged;
 
 ```bash
 ssh sak2 'systemctl status syslog-relay; journalctl -u syslog-relay -n 20 --no-pager'
-ssh sak2 'systemctl show syslog-relay -p IPIngressPackets -p IPEgressPackets'   # in from the UniFi devices, out to 100.80.24.51
+ssh sak2 'systemctl show syslog-relay -p IPIngressPackets -p IPEgressPackets'   # in from the UniFi devices, out to laf3.ts.hirata.dev
 ```
 
 sak2 is a single point of failure here, as it already is for `unpoller-sak`
