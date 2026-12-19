@@ -28,8 +28,11 @@ RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
 # range= takes a single CIDR, hence this instead. Anything else is dropped
 # silently (not logged); IPAccounting counts what was let through
 # (systemctl show syslog-relay -p IPIngressPackets).
+# The target may be a DNS name, which IPAddressAllow cannot take, so the
+# egress side is syslog_relay_target_allow (default: the tailnet's CGNAT
+# range). The name is looked up via the resolver on the senders' LAN.
 IPAddressDeny=any
-IPAddressAllow={{ syslog_relay_allowed_sources | join(' ') }} {{ syslog_relay_target.split(':')[0] }}
+IPAddressAllow={{ syslog_relay_allowed_sources | join(' ') }} {{ syslog_relay_target_allow }}
 IPAccounting=yes
 
 [Install]
