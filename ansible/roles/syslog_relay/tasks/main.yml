@@ -7,10 +7,11 @@
       - syslog_relay_listen_port | int > 0
       - syslog_relay_allowed_sources | length > 0
       - syslog_relay_allowed_sources | reject('match', '^[0-9.]+/[0-9]+$') | list | length == 0
-      - syslog_relay_target is match('^[0-9.]+:[0-9]+$')
+      - syslog_relay_target is match('^[A-Za-z0-9.-]+:[0-9]+$')
     fail_msg: >-
       Set syslog_relay_listen_port, syslog_relay_allowed_sources (list of
-      CIDRs) and syslog_relay_target (ip:port) in group_vars/syslog_relays.
+      CIDRs) and syslog_relay_target (host:port, an IPv4 address or a DNS
+      name) in group_vars/syslog_relays.
     quiet: true
 
 - name: Install socat

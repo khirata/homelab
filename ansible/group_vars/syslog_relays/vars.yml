@@ -13,3 +13,7 @@ syslog_relay_allowed_sources:
   - 10.77.11.0/24   # management VLAN (br0): switches, AP
   - 10.77.12.0/24   # sak2's subnet (br2): the UDM itself
 syslog_relay_target: "{{ siem_server_tailscale_host }}:{{ unifi_syslog_port_sak }}"
+# Egress allow-list for the relay (systemd IPAddressAllow takes no names).
+# The whole tailnet CGNAT range, so a new laf3 100.x address cannot silently
+# block forwarding; Tailscale ACLs still decide what is reachable.
+syslog_relay_target_allow: 100.64.0.0/10
