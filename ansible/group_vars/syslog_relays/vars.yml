@@ -12,4 +12,4 @@ syslog_relay_listen_port: 515
 syslog_relay_allowed_sources:
   - 10.77.11.0/24   # management VLAN (br0): switches, AP
   - 10.77.12.0/24   # sak2's subnet (br2): the UDM itself
-syslog_relay_target: "{{ siem_server_tailscale_ip }}:{{ unifi_syslog_port_sak }}"
+syslog_relay_target: "{{ siem_server_tailscale_host }}:{{ unifi_syslog_port_sak }}"
